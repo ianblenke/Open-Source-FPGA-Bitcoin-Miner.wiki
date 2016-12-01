@@ -2,15 +2,17 @@ Welcome to the Open-Source-FPGA-Bitcoin-Miner wiki!
 
 A miner that makes use of a compatible FPGA Board.  The miner works either in a [[Pooled Mining|mining pool]] or solo.
 
-This is the first open source FPGA Bitcoin miner.  It was released on May 20, 2011<ref>[http://forum.bitcoin.org/index.php?topic=9047.0 Official Open Source FPGA Bitcoin Miner (Just Released!)]</ref>.
+This is the first open source FPGA Bitcoin miner.  It was released on May 20, 2011
 
-== Software needed == 
+http://forum.bitcoin.org/index.php?topic=9047.0
+
+## Software needed
 
 Currently programming and running the FPGAminer code requires Quartus II for Altera devices and Xilinx ISE Webpack for Xilinx devices.  Quartus is 32bit only.  The free ISE Webpack does not work on devices larger then Spartan6 LX75.  
 
-== Compiling == 
+## Compiling
 
-=== Altera ===
+### Altera
 
 The compile the code on an different Altera device then DE2-115, you need to set the Device to be the correct one.  Find the correct fpga package number and add it, for the DE0-Nano this is EP4CE22F17C6.  Be sure to select the correct one, because the hardware effects the location of your pins, which you will need in the clock pin step. 
 
@@ -18,7 +20,7 @@ To get the provided code to compile on a smaller device, you need to set CONFIG_
 
 To make the code compile properly on an different device (not a DE2-115), you need to set the osc_clk pin to the clock pin of your device.  ''This can be read from the device manual''! On an DE0-Nano this pin is PIN_R8.  This pin location varies between devices and you ''must'' look it up in your device manual.  To set the pin location, open the assignment editor add new osc_clk and set its location to the pin ''specified in your manual'', ie. for DE0-nano this is R8. For the DE2-115 this is PIN_Y2.
 
-=== Changing the clock speed ===
+### Changing the clock speed
 
 NOTE: You can fry your FPGA doing this!  
 
@@ -33,50 +35,37 @@ Watch for critical warnings from synthesis.
 
 Run Powerplay power analyzer tool and set it with the cooling system you have.  If there are no errors, you may at your own risk program the FPGA with the higher Mhz bitfile. 
 
-== Programming the FPGA == 
+## Programming the FPGA
 
 On linux you need to set udev rules for the UsbBlaster cable to work. Under arch these are under /etc/udev/rules.d/ add a file called 51-altera.rules. 
 
- #####altera usb blaster
-BUS=="usb", SYSFS{idVendor}=="09fb", SYSFS{idProduct}=="6001", MODE="0666", SYMLINK+="usbblaster"
+    ##### altera usb blaster
+    BUS=="usb", SYSFS{idVendor}=="09fb", SYSFS{idProduct}=="6001", MODE="0666", SYMLINK+="usbblaster"
 
+### Altera
 
-
-=== Altera ===
 Copy the .sof file from the quartus output directory under your project directory to the scripts/program directory and execute <path>/quartus_stp -t program.tcl, then select the device you want programmed and then the sof file you moved to the directory. 
 
-=== Using urjtag === 
+### Using urjtag
 
 (unconfirmed to work, lights blink though)
 
-$ sudo jtag
+    $ sudo jtag
+    > cable UsbBlaster
+    > bsdl path /usr/share/urjtag/bsdl/EP4CE22F17C6_pre.bsd 
+    > detect
+    > svf fpgaminer.svf
 
-> cable UsbBlaster
+## Mining
 
-> bsdl path /usr/share/urjtag/bsdl/EP4CE22F17C6_pre.bsd 
-
-> detect
-
-> svf fpgaminer.svf
-
-== Mining ==
-
-=== Altera ===
+### Altera
 
 The new mining and programming scripts find the connected devices now.  Just edit the config.tcl to have your details. 
 
-==See Also==
+## External Links
 
-* [[Pooled Mining|Mining Pool]]
+* [open-Source-FPGA-Bitcoin-Miner project on GitHub](http://github.com/progranism/Open-Source-FPGA-Bitcoin-Miner)
+* [Bitcoin Mining Software](http://www.bitcoinmining.com/bitcoin-mining-software/)
 
-==External Links==
 
-* [http://github.com/progranism/Open-Source-FPGA-Bitcoin-Miner Open-Source-FPGA-Bitcoin-Miner] project on GitHub
-* [http://www.bitcoinmining.com/bitcoin-mining-software/ Bitcoin Mining Software]
-
-==References==
-<references />
-
-[[Category:Miners]]
-[[Category:Open Source]]
 
